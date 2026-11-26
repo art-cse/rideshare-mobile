@@ -34,7 +34,7 @@ beforeEach(async () => {
   mocks.sql.mockReset().mockImplementation(async (strings: TemplateStringsArray, ...values: unknown[]) =>
     query(strings.reduce((s, part, i) => s + (i ? `$${i}` : "") + part, ""), values));
   mocks.session.mockReset();
-  await exec(`TRUNCATE kerkesat RESTART IDENTITY;
+  await exec(`TRUNCATE kerkesat RESTART IDENTITY CASCADE;
     INSERT INTO profilet(github_id,emri,roli) VALUES ('100','Driver One','shofer'),('200','Driver Two','shofer'),
       ('300','Passenger One','udhetar'),('400','Passenger Two','udhetar')
     ON CONFLICT(github_id) DO UPDATE SET roli=EXCLUDED.roli;

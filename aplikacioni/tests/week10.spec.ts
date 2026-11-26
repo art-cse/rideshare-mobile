@@ -13,7 +13,7 @@ test.describe("Week 10 — two isolated sessions and PostgreSQL",()=>{
     for(const file of ['schema.sql','schema-java05.sql','migrations/001-seat-requests.sql','migrations/002-request-location.sql','migrations/003-accounts-trips-favorites.sql'])await pool.query(readFileSync(file,'utf8'));
   });
   test.beforeEach(async()=>{
-    await pool.query("TRUNCATE kerkesat RESTART IDENTITY; INSERT INTO profilet(github_id,emri,roli) VALUES('100','Driver Week10','shofer'),('200','Other Driver','shofer'),('300','Passenger Week10','udhetar'),('400','Other Passenger','udhetar') ON CONFLICT(github_id) DO UPDATE SET roli=EXCLUDED.roli; INSERT INTO udhetimet(id,nisja,destinacioni,ora,vendtakimi,vende,shofer_id) VALUES('w10-a','Qyteti A','AAB','08:00','Stacioni A',2,'100'),('w10-b','Qyteti B','AAB','09:00','Stacioni B',2,'100') ON CONFLICT(id) DO UPDATE SET vende=2,aktiv=true,shofer_id='100';");
+    await pool.query("TRUNCATE kerkesat RESTART IDENTITY CASCADE; INSERT INTO profilet(github_id,emri,roli) VALUES('100','Driver Week10','shofer'),('200','Other Driver','shofer'),('300','Passenger Week10','udhetar'),('400','Other Passenger','udhetar') ON CONFLICT(github_id) DO UPDATE SET roli=EXCLUDED.roli; INSERT INTO udhetimet(id,nisja,destinacioni,ora,vendtakimi,vende,shofer_id) VALUES('w10-a','Qyteti A','AAB','08:00','Stacioni A',2,'100'),('w10-b','Qyteti B','AAB','09:00','Stacioni B',2,'100') ON CONFLICT(id) DO UPDATE SET vende=2,aktiv=true,shofer_id='100';");
   });
   test.afterAll(async()=>{
     if(pool){await pool.query("DELETE FROM kerkesat WHERE udhetimi_id IN ('w10-a','w10-b'); DELETE FROM udhetimet WHERE id IN ('w10-a','w10-b');");await pool.end();}

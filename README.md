@@ -1,3 +1,7 @@
+# Java 11 — njoftimet dhe angazhimi
+
+Pranimi i një kërkese krijon një njoftim personal në të njëjtin transaksion me rezervimin. Zilja dhe historia përditësohen automatikisht, ndërsa hapja e njoftimit çon te kërkesa e saktë dhe ruan gjendjen e lexuar pas konfirmimit nga serveri. Migrimi i skemës është `aplikacioni/migrations/004-notifications.sql`. [Raporti i Javës 11 dhe tri provat](java-11.md).
+
 # Java 10 — dy ekrane, një gjendje
 
 Paneli i shoferit, kërkesat e udhëtarit dhe faqja e kërkesës reale sinkronizohen nga Neon afërsisht çdo 5 sekonda. Në ndërprerje ruhet pamja e fundit me “Po rilidhemi”, veprimet bllokohen dhe rilidhja merr gjendjen e re pa Refresh. API-ja private është `/api/gjendja`; pranimi atomik ripërdor funksionin ekzistues SQL. Nuk ka migrim të ri. [Raporti dhe tri provat e Javës 10](java-10.md). Dorëzimi i kësaj jave te profesori mbetet për studentin.

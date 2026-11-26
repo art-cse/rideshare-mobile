@@ -1,0 +1,33 @@
+.header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bell { gap: 8px; }
+.count {
+  border-radius: 20px;
+  min-width: 25px;
+  padding: 0 7px;
+  text-align: center;
+  background: #244362;
+  color: #fff;
+}
+.history { display: grid; gap: 12px; padding: 0; list-style: none; }
+.item { border: 1px solid #8090aa; border-radius: 12px; padding: 12px 16px; background: #142036; }
+.item p { margin: 4px 0; }
+.toasts { position: fixed; z-index: 10; bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; left: 12px; pointer-events: none; }
+.toast {
+  pointer-events: auto;
+  width: min(100%, 340px);
+  margin-left: auto;
+  padding: 12px;
+  background: #142036;
+  color: #edf2fc;
+  border: 1px solid #89ddff;
+  border-radius: 12px;
+}
+.toast p, .toast button { margin: 0; }
+.toast a { margin-right: 12px; }
