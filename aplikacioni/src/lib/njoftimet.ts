@@ -30,7 +30,8 @@ export async function hapNjoftimin(id: string) {
       'id', k.id::text, 'udhetimi_id', k.udhetimi_id, 'emri', p.emri,
       'nisja', u.nisja, 'destinacioni', u.destinacioni, 'ora', u.ora,
       'vende', k.vende, 'vende_lira', u.vende, 'statusi', k.statusi,
-      'krijuar', k.krijuar::text, 'latitude', k.latitude, 'longitude', k.longitude
+      'krijuar', k.krijuar::text, 'latitude', k.latitude, 'longitude', k.longitude,
+      'vendtakimi', to_jsonb(k)->>'vendtakimi'
     ) AS kerkesa, n.read_at::text
     FROM public.njoftimet n
     JOIN public.kerkesat k ON k.id = n.kerkesa_id AND k.udhetari_id = n.marresi_id

@@ -8,12 +8,12 @@ function rifresko() {
   revalidatePath("/kerkesat");
   revalidatePath("/shofer");
   revalidatePath("/udhetimi/[id]", "page");
-  revalidatePath("/udhetimi/[id]/kerkesa", "page");
+  revalidatePath("/udhetimi/[id]/kerko", "page");
 }
 export async function dergoKerkesen(data: FormData) {
   const result = await veproKerkesen("create", data.get("id"), data.get("vende"), {
     latitude: data.get("latitude") ?? "", longitude: data.get("longitude") ?? "",
-  });
+  }, data.get("vendtakimi") ?? undefined);
   rifresko();
   redirect(`/kerkesat?m=${encodeURIComponent(result)}`);
 }

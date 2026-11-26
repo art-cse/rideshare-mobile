@@ -12,20 +12,25 @@ const mesazhet: Record<string, string> = {
   databaza: "Nuk u lidhëm me databazën. Provo përsëri.",
 };
 export default async function Panel({ searchParams }: {
-  searchParams: Promise<{ m?: string | string[] }>;
+  searchParams: Promise<{ m?: string | string[]; udhetimi?: string | string[] }>;
 }) {
-  const { m } = await searchParams;
+  const { m, udhetimi } = await searchParams;
+  const bookingId = typeof udhetimi === "string" && udhetimi.length <= 100 && /^[\w-]+$/.test(udhetimi)
+    ? encodeURIComponent(udhetimi) : null;
+  const callbackUrl = bookingId ? `/panel?udhetimi=${bookingId}` : "/panel";
   let p;
   try { p = await profiliIm(); }
   catch { return <main><h1>Paneli im</h1><p role="alert">{mesazhet.databaza}</p>
     <Link href="/panel">Provo përsëri</Link><p><Link href="/">Kthehu te lista</Link></p></main>; }
-  if (p) redirect(`${p.roli === "shofer" ? "/shofer" : "/kerkesat"}${typeof m === "string" && Object.hasOwn(mesazhet, m) ? `?m=${encodeURIComponent(m)}` : ""}`);
+  if (p) {
+    if (p.roli === "udhetar" && bookingId) redirect(`/udhetimi/${bookingId}/kerko`);
+    redirect(`${p.roli === "shofer" ? "/shofer" : "/kerkesat"}${typeof m === "string" && Object.hasOwn(mesazhet, m) ? `?m=${encodeURIComponent(m)}` : ""}`);
+  }
   const mesazh = typeof m === "string" && Object.hasOwn(mesazhet, m) ? mesazhet[m] : null;
   return <main><Link href="/">← Kthehu te lista</Link><h1>Paneli im</h1>
     {mesazh && <p role="status">{mesazh}</p>}
-    <p>Lista është publike. Për panelin hyr me përdoruesin tënd ose me GitHub.</p>
-    <HyrjaLokale />
-    <Hyrja brenda={false} />
-    <p>Pas hyrjes hapet paneli sipas rolit të caktuar në server. Kërkesat reale janë të ndara nga simulimi i Javës 7.</p>
+    <p>{bookingId ? "Hyr në llogari për të kërkuar një vend." : "Hyr me përdoruesin tënd ose me GitHub."}</p>
+    <HyrjaLokale callbackUrl={callbackUrl} />
+    <Hyrja brenda={false} callbackUrl={callbackUrl} />
   </main>;
 }

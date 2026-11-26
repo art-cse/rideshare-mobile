@@ -28,7 +28,7 @@ test.describe("Java 11 — two independent sessions on local PostgreSQL", () => 
     if (baseURL !== origin) throw new Error("Local target only");
     db = new Pool({ connectionString: "postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test" });
     for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql",
-      "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql"]) {
+      "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql"]) {
       await db.query(readFileSync(file, "utf8"));
     }
   });
@@ -51,8 +51,8 @@ test.describe("Java 11 — two independent sessions on local PostgreSQL", () => 
   });
 
   async function driverAccept(page: Page, id: string) {
-    await page.locator(`[data-request-id="${id}"]`).getByRole("button", { name: "Prano kërkesën" }).click();
-    await expect(page.locator(`[data-request-id="${id}"]`).filter({ hasText: "U pranua" })).toBeVisible();
+    await page.locator(`[data-request-id="${id}"]:visible`).getByRole("button", { name: "Prano kërkesën" }).click();
+    await expect(page.locator(`[data-request-id="${id}"]:visible`).filter({ hasText: "U pranua" })).toBeVisible();
   }
 
   test("1 and 2: acceptance, correct request, server-confirmed read and history after refresh", async ({ page, context, browser, baseURL }) => {

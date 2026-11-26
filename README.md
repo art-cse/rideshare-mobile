@@ -1,3 +1,11 @@
+# RideShare — rezervimet
+
+Detajet e udhëtimit kanë një lidhje **Kërko vend**. Pas hyrjes, udhëtari kthehet te udhëtimi i zgjedhur. Kur ka një kërkesë aktive, sheh statusin e saj. Shoferi menaxhon udhëtimet që zotëron nga paneli i vet. Vendet zbriten vetëm pas pranimit të kërkesës.
+
+Formulari i kërkesës ruan vendtakimin opsional dhe lidhjen e hartës kur udhëtari zgjedh ta ndajë. Të dhënat e kërkesës shihen nga udhëtari dhe shoferi përkatës. Migrimi `aplikacioni/migrations/005-request-meeting-point.sql` shton fushën e vendtakimit në kërkesat ekzistuese.
+
+Rruga e mëparshme `/udhetimi/[id]/kerkesa` çon te `/udhetimi/[id]/kerko`. Demonstrimi i Javës 8 hapet vetëm në mjedisin lokal të testeve. Raportet e javëve të mëparshme dokumentojnë sjelljen në kohën e dorëzimit.
+
 # Java 11 — njoftimet dhe angazhimi
 
 Pranimi i një kërkese krijon një njoftim personal në të njëjtin transaksion me rezervimin. Zilja dhe historia përditësohen automatikisht, ndërsa hapja e njoftimit çon te kërkesa e saktë dhe ruan gjendjen e lexuar pas konfirmimit nga serveri. Migrimi i skemës është `aplikacioni/migrations/004-notifications.sql`. [Raporti i Javës 11 dhe tri provat](java-11.md).

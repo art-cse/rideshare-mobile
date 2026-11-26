@@ -10,7 +10,7 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
   test.beforeAll(async ({ baseURL }) => {
     if (baseURL !== "http://localhost:3002") throw new Error("Refusing non-local test target");
     pool = new Pool({ connectionString: "postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test" });
-    for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql", "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql"]) await pool.query(readFileSync(file, "utf8"));
+    for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql", "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql", "migrations/005-request-meeting-point.sql"]) await pool.query(readFileSync(file, "utf8"));
   });
   test.beforeEach(async () => {
     await pool.query(`TRUNCATE kerkesat RESTART IDENTITY CASCADE;
@@ -29,7 +29,7 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
   }
   async function create(page: Page, trip = "1") {
     await page.goto(`/udhetimi/${trip}/kerko`);
-    await page.getByRole("button", { name: "Dërgo kërkesën reale" }).click();
+    await page.getByRole("button", { name: "Dërgo kërkesën" }).click();
     await expect(page).toHaveURL(/\/kerkesat\?m=derguar$/);
   }
   async function tripSeats() { return (await pool.query("SELECT vende FROM udhetimet WHERE id='1'")).rows[0].vende; }
@@ -40,7 +40,10 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await page.goto("/shofer"); await expect(page).toHaveURL(/\/kerkesat\?m=ndaluar$/);
     await login(context, "100"); await page.goto("/panel"); await expect(page).toHaveURL(/\/shofer$/);
     await expect(page.getByRole("heading", { name: "Udhëtimet e mia" })).toBeVisible();
-    await page.goto("/udhetimi/1/kerko"); await expect(page).toHaveURL(/\/shofer\?m=ndaluar$/);
+    await page.goto("/udhetimi/1");
+    await expect(page.getByRole("link", { name: "Kërko vend", exact: true })).toHaveCount(0);
+    await expect(page.getByTestId("locate-me")).toHaveCount(0);
+    await page.goto("/udhetimi/1/kerkesa"); await expect(page).toHaveURL(/\/shofer\?m=ndaluar$/);
   });
 
   test("passenger submits; different driver accepts; refresh preserves status", async ({ page, context }) => {
@@ -59,13 +62,19 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await expect(page.locator("[data-request-id='1']:visible")).toContainText("U pranua");
     await expect(page.getByRole("button", { name: "Anulo kërkesën" })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto("/udhetimi/1");
+    await expect(page.getByText(/Statusi i kërkesës: U pranua/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Kërko vend", exact: true })).toHaveCount(0);
   });
 
   test("duplicate, rejection and cancellation keep counts correct", async ({ page, context }) => {
     await login(context, "300"); await create(page);
-    await page.goto("/udhetimi/1/kerko");
+    await page.goto("/udhetimi/1");
+    await expect(page.getByRole("link", { name: "Kërko vend", exact: true })).toHaveCount(0);
+    await expect(page.getByText(/Statusi i kërkesës: Në pritje/)).toBeVisible();
+    await page.getByRole("link", { name: "Shiko kërkesën" }).click();
     await expect(page.locator('[data-request-id="1"]')).toContainText("Në pritje");
-    await expect(page.getByRole("button", { name: "Dërgo kërkesën reale" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Dërgo kërkesën" })).toHaveCount(0);
     expect((await pool.query("SELECT rideshare_request_action('300','create','1',NULL,1) AS result")).rows[0].result).toBe("dyfish");
     await login(context, "100"); await page.goto("/shofer"); await page.getByRole("button", { name: "Refuzo kërkesën" }).click();
     await expect(page.locator("[data-request-id='1']:visible")).toContainText("Refuzuar"); expect(await tripSeats()).toBe(1);
@@ -97,7 +106,7 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await login(context, "300"); await page.goto("/udhetimi/1/kerko");
     await context.clearCookies();
     await expect(page.getByText("Sesioni ndryshoi ose përfundoi.", { exact: false })).toBeVisible({ timeout: 15000 });
-    await expect(page.getByRole("button", { name: "Dërgo kërkesën reale" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Dërgo kërkesën" })).toHaveCount(0);
     expect((await pool.query("SELECT count(*)::int AS n FROM kerkesat")).rows[0].n).toBe(0);
   });
 
@@ -109,24 +118,29 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await page.getByTestId("locate-me").click();
     await expect(page.getByRole("link", { name: "Hap vendndodhjen në Google Maps" })).toBeVisible();
   }
-  test("submitted map link reaches only the assigned driver and survives refresh", async ({ page, context }) => {
+  test("meeting point and map reach only the assigned driver and survive refresh", async ({ page, context }) => {
     await login(context, "300"); await locate(page);
     expect((await pool.query("SELECT count(*)::int AS n FROM kerkesat")).rows[0].n).toBe(0);
-    await page.getByRole("button", { name: "Dërgo kërkesën reale" }).click();
+    await page.getByLabel("Vendtakimi yt (opsional)").fill("  Hyrja te biblioteka  ");
+    await page.getByRole("button", { name: "Dërgo kërkesën" }).click();
     await expect(page).toHaveURL(/\/kerkesat\?m=derguar$/);
     await login(context, "100"); await page.goto("/shofer"); await page.reload();
+    await expect(page.getByText("Vendtakimi i udhëtarit: Hyrja te biblioteka")).toBeVisible();
     await expect(page.getByRole("link", { name: "Hap vendndodhjen e takimit në Google Maps" })).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=0.125%2C0.25");
     await login(context, "200"); await page.goto("/shofer");
+    await expect(page.getByText(/Hyrja te biblioteka/)).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Hap vendndodhjen e takimit në Google Maps" })).toHaveCount(0);
     expect(await tripSeats()).toBe(1);
   });
   test("passenger can omit the map link after obtaining a location", async ({ page, context }) => {
     await login(context, "300"); await locate(page);
     await page.getByRole("checkbox", { name: "Përfshi lidhjen Google Maps për shoferin" }).uncheck();
-    await page.getByRole("button", { name: "Dërgo kërkesën reale" }).click();
+    await page.getByLabel("Vendtakimi yt (opsional)").fill("Te stacioni");
+    await page.getByRole("button", { name: "Dërgo kërkesën" }).click();
     await expect(page).toHaveURL(/\/kerkesat\?m=derguar$/);
     await login(context, "100"); await page.goto("/shofer");
     await expect(page.getByRole("link", { name: "Hap vendndodhjen e takimit në Google Maps" })).toHaveCount(0);
-    expect((await pool.query("SELECT latitude,longitude FROM kerkesat")).rows[0]).toEqual({ latitude: null, longitude: null });
+    expect((await pool.query("SELECT latitude,longitude,vendtakimi FROM kerkesat")).rows[0])
+      .toEqual({ latitude: null, longitude: null, vendtakimi: "Te stacioni" });
   });
 });

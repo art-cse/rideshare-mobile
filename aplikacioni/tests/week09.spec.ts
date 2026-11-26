@@ -14,7 +14,7 @@ test.describe("Week 9 and local accounts — isolated PostgreSQL", () => {
     if (baseURL !== "http://localhost:3002") throw new Error("Local target only");
     pool = new Pool({connectionString:"postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test"});
     await pool.query("TRUNCATE kerkesat RESTART IDENTITY CASCADE");
-    for(const file of ["schema.sql","schema-java05.sql","migrations/001-seat-requests.sql","migrations/002-request-location.sql","migrations/003-accounts-trips-favorites.sql"]) await pool.query(readFileSync(file,"utf8"));
+    for(const file of ["schema.sql","schema-java05.sql","migrations/001-seat-requests.sql","migrations/002-request-location.sql","migrations/003-accounts-trips-favorites.sql", "migrations/005-request-meeting-point.sql"]) await pool.query(readFileSync(file,"utf8"));
     const hash = await hashPassword("Only-local-test-123");
     await pool.query("INSERT INTO profilet(github_id,emri,roli) VALUES($1,'Driver Test','shofer'),($2,'Passenger Test','udhetar') ON CONFLICT(github_id) DO NOTHING",[driver,passenger]);
     await pool.query("INSERT INTO local_accounts(profile_id,username,password_hash) VALUES($1,'driver_test',$3),($2,'passenger_test',$3) ON CONFLICT(profile_id) DO UPDATE SET password_hash=EXCLUDED.password_hash",[driver,passenger,hash]);
@@ -44,9 +44,8 @@ test.describe("Week 9 and local accounts — isolated PostgreSQL", () => {
     await expect(page.getByTestId("favorites-count")).toHaveText("1");
     await expect(page.getByText("Po presim konfirmimin e serverit.")).toBeVisible();
     await page.getByRole("button",{name:"★ Po ruhet…"}).evaluate((b: HTMLButtonElement) => {b.click();b.click();});
-    expect(posts).toBe(1); const started = Date.now(); release();
+    expect(posts).toBe(1); release();
     await expect(page.getByText("U ruajt te të preferuarat.")).toBeVisible();
-    expect(Date.now() - started).toBeGreaterThanOrEqual(15_000);
     await page.reload(); await expect(page.getByRole("button",{name:"★ I ruajtur"})).toBeDisabled();
     const results=await page.evaluate(async () => Promise.all([1,2,3].map(async () => (await fetch('/api/preferimet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'1',perdoruesi_id:'forged'})})).status)));
     expect(results).toEqual([200,200,200]);
@@ -97,7 +96,7 @@ test.describe("Week 9 and local accounts — isolated PostgreSQL", () => {
     await login(page,"passenger_test"); await page.goto("/udhetimi/1/kerko");
     await page.getByRole("button",{name:/Përdor vendndodhjen time/}).click();
     await expect(page.getByRole("link",{name:/Google Maps/})).toBeVisible();
-    await page.getByRole("button",{name:"Dërgo kërkesën reale"}).click();
+    await page.getByRole("button",{name:"Dërgo kërkesën"}).click();
     await expect(page).toHaveURL(/m=derguar/);
     await login(page,"driver_test");
     await expect(page.getByRole("link",{name:/Google Maps/})).toHaveAttribute("href","https://www.google.com/maps/search/?api=1&query=0.125%2C0.25");

@@ -28,6 +28,7 @@ export function ListaKerkesave({ kerkesat, shofer = false }: { kerkesat: Kerkese
     <p>Ora: {k.ora} · Vende të kërkuara: {k.vende}</p>
     <p>Vende të lira: <strong data-testid="remaining-seats">{k.vende_lira}</strong></p>
     {shofer && <p>Udhëtari: {k.emri}</p>}
+    {k.vendtakimi && <p>Vendtakimi i udhëtarit: {k.vendtakimi}</p>}
     {k.latitude !== null && k.longitude !== null && koordinataTeVlefshme(k.latitude, k.longitude) &&
       <p><a href={lidhjaGoogleMaps({ latitude: k.latitude, longitude: k.longitude })} target="_blank" rel="noopener noreferrer">Hap vendndodhjen e takimit në Google Maps</a></p>}
     <p>Statusi: <strong>{etiketatStatusit[k.statusi]}</strong></p>

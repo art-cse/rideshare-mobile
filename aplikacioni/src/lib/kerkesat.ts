@@ -6,7 +6,8 @@ import { koordinataTeVlefshme } from "./harta";
 export type Statusi = "pending" | "accepted" | "rejected" | "cancelled";
 export type Kerkese = {
   id: string; udhetimi_id: string; emri: string; nisja: string; destinacioni: string;
-  ora: string; vende: number; vende_lira: number; statusi: Statusi; krijuar: string; latitude: number | null; longitude: number | null;
+  ora: string; vende: number; vende_lira: number; statusi: Statusi; krijuar: string;
+  latitude: number | null; longitude: number | null; vendtakimi: string | null;
 };
 export type Veprim = "create" | "accept" | "reject" | "cancel";
 
@@ -15,7 +16,7 @@ export async function kerkesatGati() {
   return rows[0].gati === true;
 }
 
-export async function veproKerkesen(operation: Veprim, id: unknown, seats?: unknown, location?: { latitude: unknown; longitude: unknown }): Promise<string> {
+export async function veproKerkesen(operation: Veprim, id: unknown, seats?: unknown, location?: { latitude: unknown; longitude: unknown }, meeting?: unknown): Promise<string> {
   try {
     const p = await profiliIm();
     if (!p) return "hyr";
@@ -25,20 +26,23 @@ export async function veproKerkesen(operation: Veprim, id: unknown, seats?: unkn
       if (typeof seats !== "string" || !/^[1-8]$/.test(seats)) return "fushe";
     } else if (!/^[1-9]\d{0,18}$/.test(id) || BigInt(id) > BigInt("9223372036854775807")) return "fushe";
     if (!await kerkesatGati()) return "jo_gati";
-    if (operation === "create" && location && (location.latitude !== "" || location.longitude !== "")) {
-      if (typeof location.latitude !== "string" || typeof location.longitude !== "string" ||
-        !location.latitude.trim() || !location.longitude.trim()) return "vendndodhja";
-      const lat = Number(location.latitude), lng = Number(location.longitude);
-      if (!koordinataTeVlefshme(lat, lng)) return "vendndodhja";
-      const ready = await getSql()`SELECT to_regprocedure('public.rideshare_create_request_with_location(text,text,integer,double precision,double precision)') IS NOT NULL AS gati`;
-      if (!ready[0].gati) return "jo_gati";
-      const rows = await getSql()`SELECT public.rideshare_create_request_with_location(${p.id}, ${id}, ${Number(seats)}::integer, ${lat}::double precision, ${lng}::double precision) AS rezultat`;
+    if (operation === "create") {
+      if (meeting !== undefined && (typeof meeting !== "string" || meeting.trim().length > 200 || meeting.includes("\0"))) return "vendtakimi";
+      const point = typeof meeting === "string" ? meeting.trim() || null : null;
+      let lat: number | null = null, lng: number | null = null;
+      if (location && (location.latitude !== "" || location.longitude !== "")) {
+        if (typeof location.latitude !== "string" || typeof location.longitude !== "string" ||
+          !location.latitude.trim() || !location.longitude.trim()) return "vendndodhja";
+        lat = Number(location.latitude);
+        lng = Number(location.longitude);
+        if (!koordinataTeVlefshme(lat, lng)) return "vendndodhja";
+      }
+      const rows = await getSql()`SELECT public.rideshare_create_request_details(
+        ${p.id}, ${id}, ${Number(seats)}::integer, ${point}, ${lat}::double precision, ${lng}::double precision) AS rezultat`;
       return rows[0].rezultat as string;
     }
     const rows = await getSql()`SELECT public.rideshare_request_action(
-      ${p.id}, ${operation}, ${operation === "create" ? id : null},
-      ${operation === "create" ? null : id}::bigint,
-      ${operation === "create" ? Number(seats) : null}::integer) AS rezultat`;
+      ${p.id}, ${operation}, NULL, ${id}::bigint, NULL) AS rezultat`;
     return rows[0].rezultat as string;
   } catch { return "databaza"; }
 }
@@ -51,7 +55,8 @@ export async function lexoKerkesat() : Promise<Kerkese[]> {
   const rows = await getSql()`SELECT k.id::text, k.udhetimi_id, p.emri,
     u.nisja, u.destinacioni, u.ora, k.vende, u.vende AS vende_lira, k.statusi, k.krijuar::text,
     (to_jsonb(k)->>'latitude')::double precision AS latitude,
-    (to_jsonb(k)->>'longitude')::double precision AS longitude
+    (to_jsonb(k)->>'longitude')::double precision AS longitude,
+    to_jsonb(k)->>'vendtakimi' AS vendtakimi
     FROM kerkesat k JOIN udhetimet u ON u.id = k.udhetimi_id
     JOIN profilet p ON p.github_id = k.udhetari_id
     JOIN profilet actor ON actor.github_id = ${p.id}

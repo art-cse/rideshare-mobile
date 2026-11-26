@@ -14,7 +14,8 @@ export async function lexoGjendjen(tripId: string | null = null): Promise<Gjendj
         (SELECT 1 FROM local_accounts a WHERE a.profile_id=github_id AND NOT a.disabled))
   ), requests AS (
     SELECT k.id::text,k.udhetimi_id,passenger.emri,u.nisja,u.destinacioni,u.ora,
-      k.vende,u.vende AS vende_lira,k.statusi,k.krijuar::text,k.latitude,k.longitude
+      k.vende,u.vende AS vende_lira,k.statusi,k.krijuar::text,k.latitude,k.longitude,
+      to_jsonb(k)->>'vendtakimi' AS vendtakimi
     FROM kerkesat k JOIN udhetimet u ON u.id=k.udhetimi_id
     JOIN profilet passenger ON passenger.github_id=k.udhetari_id CROSS JOIN actor a
     WHERE (${tripId}::text IS NULL OR u.id=${tripId}) AND

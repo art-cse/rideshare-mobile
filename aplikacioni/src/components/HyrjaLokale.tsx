@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-export default function HyrjaLokale() {
+export default function HyrjaLokale({ callbackUrl = "/panel" }: { callbackUrl?: string }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
@@ -12,7 +12,7 @@ export default function HyrjaLokale() {
     const data = new FormData(e.currentTarget); setPending(true); setError(false); setVisible(false);
     try {
       const result = await signIn("credentials", { username: data.get("username"), password: data.get("password"), redirect: false });
-      if (result?.ok) { router.push("/panel"); router.refresh(); return; }
+      if (result?.ok) { router.push(callbackUrl); router.refresh(); return; }
       setError(true);
     } catch { setError(true); }
     setPending(false);

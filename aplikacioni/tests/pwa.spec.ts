@@ -25,7 +25,7 @@ test("Java 6: manifesti, kopja publike dhe rifreskimi offline", async ({ page, r
     if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return false;
     const registration = await navigator.serviceWorker.ready;
     if (!registration.active) return false;
-    const cache = await caches.open("rideshare-public-v1");
+    const cache = await caches.open("rideshare-public-v2");
     return Boolean(await cache.match("/api/udhetimet"));
   }, null, { timeout: 30_000 });
 
@@ -57,7 +57,7 @@ test("Java 6: manifesti, kopja publike dhe rifreskimi offline", async ({ page, r
 
   // Kjo cache nuk duhet të përfshijë panelin ose rrugët e hyrjes.
   const keys = await page.evaluate(async () => {
-    const cache = await caches.open("rideshare-public-v1");
+    const cache = await caches.open("rideshare-public-v2");
     return (await cache.keys()).map(request => new URL(request.url).pathname);
   });
   expect(keys).toContain("/api/udhetimet");

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+test.skip(process.env.RIDESHARE_LOCAL_POSTGRES !== "1", "Local test fixture only");
 
 declare global {
   interface Window {

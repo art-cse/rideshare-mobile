@@ -15,11 +15,22 @@ body{margin:0;background:#0b101b;color:#edf2ff;font:18px/1.6 system-ui,sans-seri
 </main><script>
 const source = document.querySelector("#source"), list = document.querySelector("#trips");
 const refresh = document.querySelector("#refresh");
+async function readSnapshot() {
+  try {
+    const response = await fetch("/api/udhetimet", { cache: "no-store" });
+    if (response.ok) return response;
+  } catch { /* Try the saved public list if the service worker did not handle the fetch. */ }
+  const saved = await caches.match("/api/udhetimet", { cacheName: "rideshare-public-v2" });
+  if (!saved) throw new Error("no_snapshot");
+  const headers = new Headers(saved.headers);
+  headers.set("x-rideshare-source", "cache");
+  return new Response(saved.body, { headers });
+}
 async function load() {
   refresh.disabled = true;
   source.textContent = "Po kërkojmë listën…";
   try {
-    const response = await fetch("/api/udhetimet", { cache: "no-store" });
+    const response = await readSnapshot();
     const data = await response.json();
     if (!response.ok || !Array.isArray(data.trips)) throw new Error("no_snapshot");
     list.replaceChildren();
@@ -42,8 +53,8 @@ async function load() {
   } finally { refresh.disabled = false; }
 }
 refresh.addEventListener("click", load);
-window.addEventListener("offline", () => { source.textContent = "Lidhja duket e ndërprerë. Lista e shfaqur mund të jetë e vjetër."; });
-window.addEventListener("online", () => { source.textContent = "Rrjeti duket i lidhur. Shtyp Rifresko listën për ta pyetur serverin."; });
+window.addEventListener("offline", () => { if (!refresh.disabled && !navigator.onLine) source.textContent = "Lidhja duket e ndërprerë. Lista e shfaqur mund të jetë e vjetër."; });
+window.addEventListener("online", () => { if (!refresh.disabled && navigator.onLine && list.children.length) source.textContent = "Rrjeti duket i lidhur. Shtyp Rifresko listën për ta pyetur serverin."; });
 load();
 </script></body></html>
 
