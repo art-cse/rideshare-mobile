@@ -1,0 +1,163 @@
+{
+  "rasti1": {
+    "udhetimi": "w12-dy",
+    "kerkesa": "1",
+    "vendePara": 2,
+    "pergjigjja": "pranuar",
+    "vendePas": 1,
+    "perseritja": "perfunduar",
+    "vendePasPerseritjes": 1,
+    "statusi": "accepted",
+    "njoftime": 1,
+    "shoferiSheh": {
+      "statusi": "accepted",
+      "vende_lira": 1
+    },
+    "udhetariSheh": {
+      "statusi": "accepted",
+      "vende_lira": 1
+    }
+  },
+  "rasti1b": {
+    "veprimi": "pranoKerkesen(FormData)",
+    "fushaTeManipuluara": [
+      "roli=shofer",
+      "shofer_id=1301",
+      "vende=0",
+      "vende_lira=99"
+    ],
+    "siUdhetar": "/shofer?m=ndaluar",
+    "siPronar": "/shofer?m=pranuar",
+    "vendePas": 1
+  },
+  "rasti2": {
+    "kerkesa": "1",
+    "vendeGjate": 2,
+    "statusiGjate": "pending",
+    "pergjigjet": {
+      "pa sesion": "hyr",
+      "sesion i udhëtarit": "ndaluar",
+      "udhëtar tjetër": "ndaluar",
+      "shofer që nuk e zotëron udhëtimin": "ndaluar",
+      "ID tekst": "fushe",
+      "ID zero": "fushe",
+      "ID negative": "fushe",
+      "injektim SQL": "fushe",
+      "ID bosh": "fushe",
+      "ID jashtë bigint": "fushe",
+      "ID jo-tekst": "fushe",
+      "ID që nuk ekziston": "ndaluar"
+    },
+    "sqlDrejtperdrejt": "ndaluar",
+    "databazaENdryshuar": false
+  },
+  "rasti3": [
+    {
+      "rendi": "K1 → K2",
+      "thirrjet": [
+        "1",
+        "2"
+      ],
+      "thirrjeNePritjeNjekohesisht": 2,
+      "pergjigjet": {
+        "1": "pa_vende",
+        "2": "pranuar"
+      },
+      "gjendja": {
+        "1": "pending",
+        "2": "accepted"
+      },
+      "vendePas": 0,
+      "njoftime": 1,
+      "udhetarjaA": {
+        "statusi": "pending",
+        "vende_lira": 0
+      },
+      "udhetariB": {
+        "statusi": "accepted",
+        "vende_lira": 0
+      }
+    },
+    {
+      "rendi": "K2 → K1",
+      "thirrjet": [
+        "2",
+        "1"
+      ],
+      "thirrjeNePritjeNjekohesisht": 2,
+      "pergjigjet": {
+        "1": "pranuar",
+        "2": "pa_vende"
+      },
+      "gjendja": {
+        "1": "accepted",
+        "2": "pending"
+      },
+      "vendePas": 0,
+      "njoftime": 1,
+      "udhetarjaA": {
+        "statusi": "accepted",
+        "vende_lira": 0
+      },
+      "udhetariB": {
+        "statusi": "pending",
+        "vende_lira": 0
+      }
+    }
+  ],
+  "rasti3b": {
+    "kerkesa": "1",
+    "thirrjeNePritjeNjekohesisht": 2,
+    "pergjigjet": [
+      "pranuar",
+      "perfunduar"
+    ],
+    "vendePas": 1,
+    "njoftime": 1
+  },
+  "rasti3c": [
+    {
+      "eNisurPar": "accept",
+      "thirrjeNePritjeNjekohesisht": 2,
+      "pergjigjet": [
+        "perfunduar",
+        "anuluar"
+      ],
+      "statusiFinal": "cancelled",
+      "vendePas": 1,
+      "njoftime": 0
+    },
+    {
+      "eNisurPar": "cancel",
+      "thirrjeNePritjeNjekohesisht": 2,
+      "pergjigjet": [
+        "anuluar",
+        "perfunduar"
+      ],
+      "statusiFinal": "cancelled",
+      "vendePas": 1,
+      "njoftime": 0
+    }
+  ],
+  "kufizimi": {
+    "kerkesa2Vende": "1",
+    "pergjigjja": "pranuar",
+    "vendePas": 0,
+    "kerkesaTjeter": "2",
+    "pergjigjjaTjeter": "pa_vende",
+    "kufizimi": [
+      "CHECK ((vende >= 0))"
+    ],
+    "updateNegativ": "refuzohet nga CHECK"
+  },
+  "rollback": {
+    "kerkesa": "1",
+    "pergjigjjaGjateDeshtimit": "databaza",
+    "gjendjaPas": [
+      "pending",
+      2,
+      0
+    ],
+    "pasRiprovimit": "pranuar"
+  }
+}
