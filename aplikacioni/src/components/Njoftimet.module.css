@@ -1,3 +1,5 @@
+.slot { min-height: 44px; }
+
 .header {
   max-width: 720px;
   margin: 0 auto;

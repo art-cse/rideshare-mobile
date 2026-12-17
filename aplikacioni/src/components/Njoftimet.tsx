@@ -101,13 +101,15 @@ export default function Njoftimet({ children }: { children: React.ReactNode }) {
   const historia = active && !state.verifying ? state.historia : undefined;
   const unread = historia?.njoftimet.filter(n => !n.read_at).length ?? 0;
   return <NjoftimetContext.Provider value={{ ...state, historia }}>
-    {historia && <header className={styles.header}>
+    {/* Java 13: the bell arrives after the client reads the session, so its 44px row is
+        reserved from the first paint; otherwise the page content shifts down (CLS). */}
+    {active && <div className={styles.slot}>{historia && <header className={styles.header}>
       <Link className={styles.bell} href="/njoftimet" prefetch={false}
         aria-label={`Njoftimet · ${unread} të palexuara`}
         aria-current={path === "/njoftimet" ? "page" : undefined}>
         <span aria-hidden="true">🔔</span> Njoftimet <span data-testid="unread-count" className={styles.count}>{unread}</span>
       </Link>
-    </header>}
+    </header>}</div>}
     {children}
     {historia && <div className={styles.toasts}>
       {toast.length > 0 && <aside className={styles.toast} data-testid="notification-toast">
