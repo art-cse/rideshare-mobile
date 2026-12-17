@@ -1,0 +1,82 @@
+# Kontrolli i RideShare (Java 14). Ekzekutohet për çdo push dhe pull request.
+# Nuk përdor sekrete të prodhimit: PostgreSQL është një shërbim i izoluar me të dhëna fiktive.
+# Ky workflow nuk publikon në Vercel; publikimi bëhet nga integrimi Git i Vercel (shih java-14.md).
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kontrolli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: aplikacioni
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: rideshare_test
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: rideshare_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U rideshare_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: aplikacioni/package-lock.json
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Vitest (PGlite)
+        run: npm test
+      - name: Vitest (PostgreSQL i izoluar)
+        run: npm test
+        env:
+          RIDESHARE_LOCAL_POSTGRES: '1'
+      - name: Build
+        run: npm run build
+      - name: Playwright (PostgreSQL i izoluar, Chrome)
+        env:
+          RIDESHARE_LOCAL_POSTGRES: '1'
+          PLAYWRIGHT_BASE_URL: http://localhost:3002
+          PLAYWRIGHT_CHANNEL: chrome
+        run: |
+          node --require ./tests/support/local-postgres.cjs node_modules/next/dist/bin/next start --port 3002 > server-3002.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3002/ && break; sleep 1; done
+          npx playwright test --grep-invert "pa Neon" --workers=1
+      - name: Playwright (server pa databazë)
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3003
+          PLAYWRIGHT_CHANNEL: chrome
+          NEXTAUTH_SECRET: ci-unconfigured-only
+          NEXTAUTH_URL: http://localhost:3003
+        run: |
+          node node_modules/next/dist/bin/next start --port 3003 > server-3003.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3003/ && break; sleep 1; done
+          npx playwright test tests/unconfigured.spec.ts --workers=1
+      - name: Raporti Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            aplikacioni/playwright-report
+            aplikacioni/test-results
+            aplikacioni/server-*.log
+          retention-days: 7
