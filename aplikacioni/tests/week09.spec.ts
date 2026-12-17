@@ -6,7 +6,10 @@ const driver = "local:11111111-1111-4111-8111-111111111111";
 const passenger = "local:22222222-2222-4222-8222-222222222222";
 const expect = baseExpect.configure({ timeout: 25_000 });
 test.setTimeout(90_000);
+// page.route() does not see requests from a page that a service worker controls, so simulated
+// server failures would be skipped at random. The offline cache itself is tested in pwa.spec.ts.
 test.describe("Week 9 and local accounts — isolated PostgreSQL", () => {
+  test.use({ serviceWorkers: "block" });
   test.skip(process.env.RIDESHARE_LOCAL_POSTGRES !== "1", "Local database required");
   test.describe.configure({ mode: "serial" });
   let pool: Pool;

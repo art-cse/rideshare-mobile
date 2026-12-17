@@ -3,7 +3,10 @@ import { encode } from "next-auth/jwt";
 import { Pool } from "pg";
 import { readFileSync } from "node:fs";
 const expect = baseExpect.configure({timeout:15000});
+// page.route() does not see requests from a page that a service worker controls, so simulated
+// server failures would be skipped at random. The offline cache itself is tested in pwa.spec.ts.
 test.describe("Week 10 — two isolated sessions and PostgreSQL",()=>{
+  test.use({ serviceWorkers: "block" });
   test.skip(process.env.RIDESHARE_LOCAL_POSTGRES!=="1","Requires isolated local PostgreSQL");
   test.describe.configure({mode:"serial",timeout:60000});
   let pool:Pool;

@@ -19,7 +19,10 @@ async function login(context: BrowserContext, id: string) {
   await context.addCookies([{ name: "next-auth.session-token", value, url: origin, httpOnly: true }]);
 }
 
+// page.route() does not see requests from a page that a service worker controls, so simulated
+// server failures would be skipped at random. The offline cache itself is tested in pwa.spec.ts.
 test.describe("Java 11 — two independent sessions on local PostgreSQL", () => {
+  test.use({ serviceWorkers: "block" });
   test.skip(process.env.RIDESHARE_LOCAL_POSTGRES !== "1", "Local PostgreSQL only");
   test.describe.configure({ mode: "serial", timeout: 55_000 });
   let db: Pool;

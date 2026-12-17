@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: "./tests",
   testMatch: "**/*.spec.ts",
   use: {
-    channel: "msedge",
+    channel: process.env.PLAYWRIGHT_CHANNEL ?? "msedge",
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000",
     screenshot: "only-on-failure",
   },

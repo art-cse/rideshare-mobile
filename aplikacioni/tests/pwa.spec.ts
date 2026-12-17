@@ -21,13 +21,15 @@ test("Java 6: manifesti, kopja publike dhe rifreskimi offline", async ({ page, r
   // dhe ta shkruajë në cache, jo vetëm që të shfaqen kartat në HTML.
   await page.goto("/");
   await expect(page.locator(".trip-card")).toHaveCount(3);
-  await page.waitForFunction(async () => {
+  // waitForFunction nuk e pret Promise-in e një funksioni async (Promise është
+  // gjithmonë "truthy"), prandaj e pyesim gjendjen me expect.poll.
+  await expect.poll(() => page.evaluate(async () => {
     if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return false;
     const registration = await navigator.serviceWorker.ready;
     if (!registration.active) return false;
     const cache = await caches.open("rideshare-public-v2");
     return Boolean(await cache.match("/api/udhetimet"));
-  }, null, { timeout: 30_000 });
+  }), { timeout: 30_000 }).toBe(true);
 
   // Kontrolloni se shfletuesi vërtet e lexon kopjen e ruajtur.
   await page.goto("/offline.html");
