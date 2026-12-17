@@ -15,6 +15,16 @@ Provat automatike u ekzekutuan më 19 nëntor 2026 me Playwright/Edge dhe Postgr
 Skema dhe funksioni i pranimit në Neon u inspektuan vetëm për lexim. Nuk u ndryshua skema, rolet, pronësia ose të dhënat production për të simuluar skenarët. Fixture-t krijohen vetëm në databazën lokale dhe udhëtimet `w10-a`/`w10-b` pastrohen pas provave. Llogaritë reale të aplikacionit nuk publikohen këtu me fjalëkalime.
 
 ## Provat që bëra
+### Riverifikimi i 17.12.2026
+Provat u ekzekutuan përsëri mbi commit-in `367d129` + korrigjimet e testeve në `9bb18e8`, me Google Chrome (Playwright `PLAYWRIGHT_CHANNEL=chrome`) dhe PostgreSQL 16.15 lokal në `127.0.0.1:55432`. Rezultatet reale:
+
+- `tests/week10.spec.ts` dhe `tests/week11.spec.ts`: 51/51 kaluan në tri përsëritje (`--repeat-each=3`) në 375, 390 dhe 1280 px.
+- E gjithë paketa Playwright (pa skenarin “pa Neon”, që kërkon server pa databazë): 65/65. Skenari “pa Neon” u ekzekutua veçmas me server pa `DATABASE_URL`: 2/2.
+- `tests/week10.test.ts`, `tests/polling.test.ts`, `tests/week11.test.ts`: 11/11 me PostgreSQL real.
+- Dy dobësi në teste u gjetën dhe u korrigjuan, pa ndryshuar kodin e aplikacionit: (1) `pwa.spec.ts` dështonte rreth 1 herë në 5, sepse `waitForFunction` me funksion `async` kthente menjëherë (Promise është gjithmonë “truthy”) dhe testi vazhdonte para se service worker-i ta ruante listën; tani përdoret `expect.poll` (20/20). (2) Testi i gabimit 503 dështonte rrallë, sepse kur service worker-i e kontrollon faqen, `page.route()` nuk e sheh kërkesën `/api/gjendja`; në testet që simulojnë gabime serveri, service worker-i bllokohet (`serviceWorkers: "block"`), ndërsa cache-i provohet veçmas në `pwa.spec.ts` (16/16).
+
+Kërkesat e verifikuara automatikisht: sesione të pavarura; kërkesa e re shfaqet te shoferi pa Refresh; kërkesa në pritje nuk ul vende; pranimi përditëson të dy ekranet; kërkesa për 1 vend ul kapacitetin vetëm një herë; offline ruhet pamja e fundit me “Po rilidhemi” dhe veprimet bllokohen; rilidhja merr gjendjen e re; polling-u nuk mbivendos kërkesa dhe anulon leximet e vjetra; `/api/gjendja` kthen `private, no-store` dhe `Vary: Cookie`, service worker-i ruan vetëm `/api/udhetimet` publike; parametri `actor=400` injorohet dhe përdoruesi `300` sheh vetëm kërkesat e veta.
+
 Këto janë vëzhgime nga testet automatike të ekzekutuara me ndihmën e AI; nuk janë deklarim për provë personale në klasë.
 
 ### Prova 1: Rasti 1 · Kërkesa mbërrin te shoferi

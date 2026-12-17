@@ -28,6 +28,12 @@ Provat automatike përdorën shfletuesin Edge dhe PostgreSQL 17 lokal me udhëti
 - **Rezultati i pritur.** Gjatë ndërprerjes zilja mban 0 dhe historia shfaq paralajmërimin. Pas rilidhjes vjen njoftimi dhe dy lexime të tjera ruajnë të njëjtën gjendje.
 - **Vëzhgimi.** Pas rilidhjes zilja tregoi 1 dhe u shfaq një toast. Pas mbylljes së tij, dy GET të suksesshme mbajtën numrin 1 dhe toast-i nuk u kthye. SQL gjeti vetëm N-1 për K-2. Rifreskimi riktheu historinë me të njëjtin rresht.
 
+## Riverifikimi i 17.12.2026
+
+Provat u përsëritën me Google Chrome dhe PostgreSQL 16.15 lokal, pa prekur Neon production. `tests/week11.spec.ts` kaloi në të tri profilet (375, 390, 1280 px) në tri përsëritje radhazi, bashkë me Javën 10: 51/51. `tests/week11.test.ts` kaloi me PGlite dhe me PostgreSQL real. Testi i ri i Javës 12 (`tests/week12.test.ts`) konfirmoi gjithashtu me lidhje të pavarura PostgreSQL që dy pranime njëkohësisht të së njëjtës kërkesë krijojnë vetëm 1 njoftim, gara për vendin e fundit krijon vetëm 1 njoftim për fituesin dhe dështimi i shkrimit të njoftimit kthen mbrapsht edhe pranimin edhe vendet.
+
+Kërkesat e verifikuara: pranimi krijon njoftim për udhëtarin e saktë (zilja e shoferit mbetet 0); njoftimi dhe pranimi janë në një transaksion; numri i palexuar përditësohet vetë dhe ulet vetëm pas përgjigjes së suksesshme të `PATCH`; dështimi i shënimit tregon riprovimin; rilidhja dhe leximet e përsëritura nuk krijojnë toast ose rekord të dyfishtë; pranimi i përsëritur nuk krijon njoftim tjetër; historia mbetet pas Refresh; një sesion tjetër merr histori bosh dhe 404 për detajet dhe shënimin. Në testet që simulojnë gabime serveri me `page.route()`, service worker-i tani bllokohet që simulimi të jetë i përsëritshëm (commit `9bb18e8`).
+
 ## Prova me një hyrje tjetër
 
 Prova personale me kolegun mbetet për t’u kryer. Kolegu mund të zgjedhë një kërkesë të re fiktive në një udhëtim me dy vende dhe të përdorë një sesion tjetër në shfletues. Para veprimit, parashikimi është një njoftim i palexuar vetëm për udhëtarin e asaj kërkese. Pas provës mund të krahasohen ID-ja në histori me kërkesën e hapur dhe të shpjegohet trigger-i në migrimin 004. Testet automatike provuan gjithashtu pranime paralele për K-1 dhe K-2 dhe një përsëritje për K-1. Dy pranime krijuan dy rekorde dhe përsëritja nuk shtoi rekord.
