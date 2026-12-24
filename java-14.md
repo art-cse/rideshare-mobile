@@ -51,6 +51,8 @@ Commit-i bazë është `4a3c20af4f2852c8751975063e75cf171532f953`, bashkë me nd
 ### Versioni dhe CI
 CI për `4a3c20a` kaloi në çdo hap më 17.12.2026: [ekzekutimi 50104880278](https://github.com/art-cse/rideshare-mobile/actions/runs/50104880278). Deployment-i i prodhimit në Vercel, `dpl_4HCkj6drrd6pTCbQ6mEpnzJhM5CN`, ka të njëjtin commit dhe gjendjen READY. Versioni i testuar dhe ai i publikuar përputheshin.
 
+Më 24.12.2026 CI dështoi për commit-in `2dc8da1` ([ekzekutimi 51612795131](https://github.com/art-cse/rideshare-mobile/actions/runs/51612795131)): 71 prova Playwright kaluan, 1 dështoi dhe 1 nuk u ekzekutua. Gjatë ngarkimit, React mban për pak çast një kopje të fshehur të panelit dhe testi e numëronte edhe atë. Në 8 përsëritje përdoruesi pa gjithmonë vetëm një kopje, prandaj u korrigjua testi dhe jo aplikacioni. Tani kontrollohen vetëm elementet e dukshme. Vercel e kishte publikuar ndërkohë këtë commit, sepse nuk e pret CI-në.
+
 Ky raport ruhet në një commit të ri, prandaj SHA-ja e tij nuk mund të shkruhet brenda vetes. Pas push-it krahasohen SHA-ja e Actions dhe e Vercel dhe vlera shënohet në komentin e Issue-t të Javës 14. Publikimi në Vercel është automatik nga dega `main` dhe nuk e pret përfundimin e CI-së.
 
 ## Prova 2 — Demonstrimi publik

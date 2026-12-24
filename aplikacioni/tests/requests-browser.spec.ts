@@ -73,7 +73,7 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await expect(page.getByRole("link", { name: "Kërko vend", exact: true })).toHaveCount(0);
     await expect(page.getByText(/Statusi i kërkesës: Në pritje/)).toBeVisible();
     await page.getByRole("link", { name: "Shiko kërkesën" }).click();
-    await expect(page.locator('[data-request-id="1"]')).toContainText("Në pritje");
+    await expect(page.locator('[data-request-id="1"]:visible')).toContainText("Në pritje");
     await expect(page.getByRole("button", { name: "Dërgo kërkesën" })).toHaveCount(0);
     expect((await pool.query("SELECT rideshare_request_action('300','create','1',NULL,1) AS result")).rows[0].result).toBe("dyfish");
     await login(context, "100"); await page.goto("/shofer"); await page.getByRole("button", { name: "Refuzo kërkesën" }).click();
@@ -125,7 +125,7 @@ test.describe("kërkesat reale — vetëm PostgreSQL lokal", () => {
     await page.getByRole("button", { name: "Dërgo kërkesën" }).click();
     await expect(page).toHaveURL(/\/kerkesat\?m=derguar$/);
     await login(context, "100"); await page.goto("/shofer"); await page.reload();
-    await expect(page.getByText("Vendtakimi i udhëtarit: Hyrja te biblioteka")).toBeVisible();
+    await expect(page.getByText("Vendtakimi i udhëtarit: Hyrja te biblioteka").filter({ visible: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Hap vendndodhjen e takimit në Google Maps" })).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=0.125%2C0.25");
     await login(context, "200"); await page.goto("/shofer");
     await expect(page.getByText(/Hyrja te biblioteka/)).toHaveCount(0);
