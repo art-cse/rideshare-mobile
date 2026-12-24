@@ -16,7 +16,7 @@ test.describe("Java 13 — booking regression after the performance change", () 
     if (baseURL !== origin) throw new Error("Local target only");
     pool = new Pool({ connectionString: "postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test" });
     for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql", "migrations/002-request-location.sql",
-      "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql"])
+      "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql", "migrations/006-request-acceptance.sql"])
       await pool.query(readFileSync(file, "utf8"));
   });
   test.beforeEach(async () => {
@@ -43,6 +43,13 @@ test.describe("Java 13 — booking regression after the performance change", () 
       const p = await passenger.newPage(), d = await driver.newPage();
       // 1–2: open the list, find the trip, open the details.
       await p.goto("/");
+      const all = await p.locator(".trip-card").count();
+      await p.getByLabel("Qyteti i nisjes").selectOption("Gjilan");
+      await p.getByRole("button", { name: "Kërko", exact: true }).click();
+      await expect(p).toHaveURL(/\?nisja=Gjilan$/);
+      await expect(p.getByRole("status").filter({ hasText: "nga Gjilan" })).toContainText("1 udhëtim nga Gjilan");
+      await expect(p.locator(".trip-card")).toHaveCount(1);
+      expect(all).toBeGreaterThan(1);
       const card = p.locator(".trip-card", { hasText: "Gjilan" });
       await expect(card).toContainText("Vende të lira: 1");
       await card.getByRole("link", { name: "Shiko detajet" }).click();

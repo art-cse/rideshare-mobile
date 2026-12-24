@@ -1,6 +1,6 @@
 # RideShare — Java 4 · Neon dhe PostgreSQL
 
-Statusi: implementimi lokal është përgatitur; raporti nuk është dorëzim i përfunduar. Provat reale Neon mbeten në pritje të konfigurimit.
+Raporti më poshtë dokumenton gjendjen më 22 tetor. Më 29 tetor, lista publike në Vercel dhe leximi në Neon dhanë të njëjtat tri udhëtime. [Prova e leximit](java-06.md) · [Dorëzimi i Javës 4](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/393).
 
 ## Çfarë ndërtova
 

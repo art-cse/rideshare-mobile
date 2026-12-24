@@ -34,7 +34,7 @@ async function request(passenger: string) {
 
 beforeAll(async () => {
   for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql", "migrations/002-request-location.sql",
-    "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql"])
+    "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql", "migrations/006-request-acceptance.sql"])
     await exec(readFileSync(file, "utf8"));
 }, 30_000);
 beforeEach(async () => {

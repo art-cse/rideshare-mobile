@@ -9,10 +9,10 @@ a { color: #89ddff; display: inline-flex; align-items: center; min-height: 44px;
 .trip-card, form { border: 1px solid #8090aa; border-radius: 12px; padding: 18px; background: #142036; }
 .action, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 8px; background: #3548d4; color: white; font: inherit; cursor: pointer; }
 button:disabled { background: #39455b; color: #e4eaf4; cursor: default; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #ffd166; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffd166; outline-offset: 4px; }
 form { margin-top: 24px; }
 label { display: block; font-weight: 600; }
-input { min-height: 44px; width: 100%; max-width: 240px; padding: 8px; font: inherit; border: 1px solid #8090aa; border-radius: 6px; }
+input, select { min-height: 44px; width: 100%; max-width: 240px; padding: 8px; font: inherit; border: 1px solid #8090aa; border-radius: 6px; }
 [role="alert"], [role="status"] { border-left: 4px solid #ffd166; padding: 12px; background: #142036; }
 .meeting-point { margin-top: 32px; border-top: 1px solid #8090aa; padding-top: 16px; }
 .meeting-point input { display: block; max-width: 100%; }

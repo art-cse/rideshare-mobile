@@ -55,7 +55,7 @@ async function overlapping(trip: string, calls: (() => Promise<string>)[]) {
 describe.skipIf(!real)("Java 12 — server security on isolated PostgreSQL", () => {
   beforeAll(async () => {
     for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql", "migrations/002-request-location.sql",
-      "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql"])
+      "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql", "migrations/006-request-acceptance.sql"])
       await q(readFileSync(file, "utf8"));
   }, 30_000);
   beforeEach(async () => {

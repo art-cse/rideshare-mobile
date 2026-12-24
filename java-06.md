@@ -1,5 +1,7 @@
 # RideShare — Java 6 · PWA dhe puna offline
 
+Pas kontrollit të tetorit të dokumentuar më poshtë, Playwright verifikoi kopjen e listës, rifreskimin offline dhe rikthimin online në 375 dhe 390 px. Prova personale në telefon dhe ndryshimi i orës gjatë ndërprerjes mbeten për t’u dokumentuar. [Rikontrolli i PWA-së](java-07.md).
+
 **Statusi (29.10.2026):** Kodi për Javën 6 është në GitHub dhe në deployment-in e prodhimit Vercel (commit `ab3af5b95346785ab5d3b4385b49d66fd4f572be`). Databaza Neon u kontrollua drejtpërdrejt; tri provat në shfletues dhe testi me internet të ndërprerë **nuk janë kryer ende**. Nuk po shënohen si të kaluara pa u parë rezultati real.
 
 ## Çfarë ndërtova

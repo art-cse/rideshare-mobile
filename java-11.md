@@ -34,6 +34,8 @@ Provat u përsëritën me Google Chrome dhe PostgreSQL 16.15 lokal, pa prekur Ne
 
 Kërkesat e verifikuara: pranimi krijon njoftim për udhëtarin e saktë (zilja e shoferit mbetet 0); njoftimi dhe pranimi janë në një transaksion; numri i palexuar përditësohet vetë dhe ulet vetëm pas përgjigjes së suksesshme të `PATCH`; dështimi i shënimit tregon riprovimin; rilidhja dhe leximet e përsëritura nuk krijojnë toast ose rekord të dyfishtë; pranimi i përsëritur nuk krijon njoftim tjetër; historia mbetet pas Refresh; një sesion tjetër merr histori bosh dhe 404 për detajet dhe shënimin. Në testet që simulojnë gabime serveri me `page.route()`, service worker-i tani bllokohet që simulimi të jetë i përsëritshëm (commit `9bb18e8`).
 
+**24.12.2026:** provat e Javës 11 kaluan përsëri në 375, 390 dhe 1280 px me Microsoft Edge dhe PostgreSQL 17 të izoluar.
+
 ## Prova me një hyrje tjetër
 
 Prova personale me kolegun mbetet për t’u kryer. Kolegu mund të zgjedhë një kërkesë të re fiktive në një udhëtim me dy vende dhe të përdorë një sesion tjetër në shfletues. Para veprimit, parashikimi është një njoftim i palexuar vetëm për udhëtarin e asaj kërkese. Pas provës mund të krahasohen ID-ja në histori me kërkesën e hapur dhe të shpjegohet trigger-i në migrimin 004. Testet automatike provuan gjithashtu pranime paralele për K-1 dhe K-2 dhe një përsëritje për K-1. Dy pranime krijuan dy rekorde dhe përsëritja nuk shtoi rekord.

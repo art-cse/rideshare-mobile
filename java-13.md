@@ -30,6 +30,8 @@ Për informacion, LCP i matur në të njëjtat raporte: para 673, 647, 928 ms (m
 
 - Filtri që provova dhe detajet që u hapën: aplikacioni nuk ka filtër qyteti. Në testin automatik `tests/week13.spec.ts` udhëtari hapi listën, gjeti kartën “Gjilan – AAB” të udhëtimit fiktiv `w13-gjilan` (1 vend) dhe hapi “Shiko detajet”; adresa u bë `/udhetimi/w13-gjilan`. LCP i listës mbeti afërsisht i njëjtë (mediana 673 → 654 ms).
 
+- Përditësim, 24.12.2026: pas matjeve u shtua filtri “Qyteti i nisjes” te lista. `tests/week13.spec.ts` zgjedh “Gjilan”, gjen vetëm udhëtimin `w13-gjilan` dhe vazhdon me detajet, kërkesën dhe pranimin. Kaloi në 375 dhe 390 px. Gjashtë matjet më sipër u përkasin commit-eve të shënuara dhe nuk u përsëritën me filtrin.
+
 ## Rasti 2 · Pamja mbetet e qëndrueshme
 
 - Pamja në telefon dhe çfarë ndodhi me butonin gjatë ngarkimit: në emulimin Mobile të Lighthouse, para ndryshimit zilja shtynte titullin, lidhjen “Hyr / Paneli im” dhe kartat 44 px poshtë pas ngarkimit. Pas ndryshimit pozicioni mbetet i njëjtë; testi `week13.spec.ts` kontrollon gjithashtu në 375 dhe 390 px që pozicioni i `<main>` mbetet i njëjtë pasi zilja bëhet e dukshme (prova kryesore e zhvendosjes mbetet matja e Lighthouse). Prova në telefon fizik nuk është bërë ende.

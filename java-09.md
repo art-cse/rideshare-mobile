@@ -27,9 +27,9 @@ Gjatë pritjes u provuan klikime të tjera: butoni i bllokuar nisi vetëm një P
 - Repository: https://github.com/art-cse/rideshare-mobile
 
 ## Çfarë mbetet për përmirësim
-Për demonstrimin në klasë, ruajtja nga API-ja ka një vonesë të qëllimshme 15 sekonda para shkrimit në databazë. Gjatë saj shfaqet “Po presim konfirmimin e serverit.” dhe butoni mbetet joaktiv. Kjo është vonesë demonstrimi, jo matje e shpejtësisë së Neon-it; mund të hiqet pas demonstrimit.
+Në versionin e Javës 9 ruajtja përmbante një vonesë demonstrimi prej 15 sekondash. Versioni aktual dërgon kërkesën menjëherë. Mesazhi “Po presim konfirmimin e serverit.” dhe butoni joaktiv zgjasin deri te përgjigjja.
 
-Heqja e preferimit është zgjerim opsional dhe nuk është zbatuar. Nëse lidhja ndërpritet pasi serveri e ruan preferimin, klienti mund të mos marrë konfirmimin; rifreskimi ose riprovimi e pajton gjendjen pa krijuar kopje. Prova manuale nga studenti dhe shpjegimi me kolegun mbeten për t'u bërë. Nuk është dërguar Issue apo koment te profesori.
+Nëse lidhja ndërpritet pasi serveri e ruan preferimin, rifreskimi ose riprovimi e pajton gjendjen pa krijuar kopje. Heqja e preferimit mbetet zgjerim opsional. Prova personale dhe shpjegimi me kolegun mbeten për studentin. Kontrolli teknik i versionit `91a66eb` raportoi 2/2. [Dorëzimi i Javës 9](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/904).
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 AI ndihmoi me debugimin, projektimin e arkitekturës, zbatimin e kodit dhe përgatitjen/ekzekutimin e testeve. Ndihma përfshiu ndarjen klient–server–databazë, rikthimin e gjendjes optimiste dhe mbrojtjen nga preferimet e dyfishta. Gjatë verifikimit u korrigjua një gabim në delimituesit SQL të migrimit dhe një provë shfletuesi ku hidratimi mund të rikthente vlerën e fushës së fshehur para dorëzimit. Rezultatet e raportuara janë prova automatike; nuk pretendohet verifikim personal manual që nuk është kryer.

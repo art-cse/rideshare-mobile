@@ -1,5 +1,7 @@
 # RideShare — Java 8
 
+Raporti dokumenton versionin e Javës 8, kur komponenti quhej `ZgjedhVendtakimin`. Sot leximi i vendndodhjes është te `VendndodhjaKerkeses`, i përdorur te formulari i kërkesës dhe te `/java-08-test`. Kontrolli i profesorit për commit-in `91a66eb` dha 6/6 dhe 8/8 ([Issue #903](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/903)). Versionet nga `367d129` deri te `4a3c20a` kthenin 404 te faqja e provës kur mungonte databaza lokale. Më 24.12.2026 faqja u rikthye dhe `week08.spec.ts` kaloi 18/18 pa databazë.
+
 ## Çfarë ndërtova
 
 U shtua zgjedhja lokale e vendtakimit te detajet e udhëtimit. Komponenti `ZgjedhVendtakimin` përdoret si te faqja reale që lexon Neon në server, ashtu edhe te `/java-08-test`, e cila përdor udhëtimin fiktiv të Dritonit, Ferizaj → AAB, 08:15. Faqja e provës nuk kërkon login, databazë ose API të jashtme. Ngrohja e kopjes PWA anashkalohet në këtë rrugë që të mos kërkohet as API-ja e udhëtimeve në sfond.

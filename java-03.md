@@ -1,5 +1,7 @@
 # RideShare — Java 3
 
+Raporti ruan provat e versionit të Javës 3. Sot lista dhe detajet lexojnë PostgreSQL dhe lidhja **Kërko vend** hap kërkesën reale. [Dorëzimi i Javës 3](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/396).
+
 ## Çfarë ndërtova
 
 U implementuan lista, komponenti KartaUdhetimi, detajet sipas ID-së, kërkesa e simuluar dhe faqja e udhëtimit që mungon. Fillimisht u përdorën tri udhëtimet fiktive nga një koleksion i përbashkët. Verifikimi më poshtë u krye para kalimit në Neon; aplikacioni final vazhdon me Javët 4–5.

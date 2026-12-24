@@ -31,7 +31,7 @@ test.describe("Java 11 — two independent sessions on local PostgreSQL", () => 
     if (baseURL !== origin) throw new Error("Local target only");
     db = new Pool({ connectionString: "postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test" });
     for (const file of ["schema.sql", "schema-java05.sql", "migrations/001-seat-requests.sql",
-      "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql"]) {
+      "migrations/002-request-location.sql", "migrations/003-accounts-trips-favorites.sql", "migrations/004-notifications.sql", "migrations/005-request-meeting-point.sql", "migrations/006-request-acceptance.sql"]) {
       await db.query(readFileSync(file, "utf8"));
     }
   });

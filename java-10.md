@@ -63,6 +63,8 @@ Intervali është 5 sekonda pas përfundimit të leximit, prandaj rrjeti i ngada
 
 Prova manuale në dy telefona dhe prova me kolegun mbeten për studentin. Build-i lokal raportoi një advisory sigurie për versionin ekzistues Next.js 16.4.2; pas përsëritjes build-i përfundoi, por rekomandimi për përditësim mbetet i hapur. Nuk u bë përmirësim i varësive jashtë detyrës së Javës 10.
 
+**Përditësim, 17.12.2026:** Next.js u kalua në 16.4.5 (commit `e147e78`) dhe `npm audit` nuk raportoi më dobësi. **24.12.2026:** provat e Javës 10 kaluan përsëri në 375 dhe 390 px me Microsoft Edge dhe PostgreSQL 17 të izoluar.
+
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 AI ndihmoi me inspektimin e kodit dhe skemës, projektimin/zbatimin e snapshot-it dhe polling-ut, trajtimin e offline/sesionit, debugimin dhe ekzekutimin e testeve automatike. Dy përputhje në testet e shfletuesit u korrigjuan gjatë provave: selektori i alert-it përfshinte edhe njoftuesin e Next.js, dhe `Vary` përmbante edhe header-at e framework-ut përveç Cookie. Këto nuk paraqiten si prova personale të studentit. Raporti përshkruan ndihmën reale dhe dallon verifikimin automatik nga demonstrimi manual i pakryer.
 

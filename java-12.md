@@ -57,6 +57,13 @@ Këto janë rezultate të testeve automatike të integrimit, jo demonstrim perso
 - Rezultatet e ruajtura: `docs/prova/java-12-rezultatet.json`.
 - Aplikacioni i publikuar: https://rideshare-mobile-five.vercel.app
 
+## Forcimi pas raportit të parë, 24.12.2026
+Pjesët më sipër përshkruajnë funksionin e migrimit 003. Migrimi `aplikacioni/migrations/006-request-acceptance.sql` e zëvendëson atë funksion. Tani çdo `UPDATE` duhet të kthejë saktësisht një rresht (`INTO STRICT`). Nëse vendet ose statusi nuk shkruhen, i gjithë pranimi kthehet mbrapsht dhe përgjigjja është `databaza`. Dy teste te `tests/kerkesat.test.ts` e provojnë këtë për secilën tabelë.
+
+`aplikacioni/tests/week12.spec.ts` shton prova me formularët realë dhe hyrje reale me përdorues e fjalëkalim, me katër llogari fiktive në databazën lokale: pranimi dhe përsëritja, refuzimi i udhëtarit, i shoferit tjetër dhe i vizitorit, ID të pavlefshme, dështimi i shkrimit dhe dy pranime të mbivendosura në të dy radhët. Të trija kaluan në 375 dhe 390 px. `tests/week12.test.ts` kaloi 8/8 edhe me funksionin e ri.
+
+Migrimi 006 u aplikua në Neon production më 24.12.2026, pas kopjes rezervë dhe provës në PostgreSQL 18 të izoluar. Të gjithë rreshtat mbetën të pandryshuar ([raporti](docs/migrimi-006.md)).
+
 ## Prova me kolegun
 Nuk është kryer ende dhe nuk e paraqes si të kryer. Propozim për klasë: kolegu zgjedh një udhëtim të ri fiktiv me 1 vend dhe dy kërkesa, dhe vendos rendin e nisjes. Parashikimi im: vetëm një pranim, vendet 0, kërkesa tjetër `pa_vende`/në pritje. Funksioni që e shpjegon është `rideshare_request_action` (bllokimi `FOR UPDATE` i udhëtimit). Rezultati real duhet shtuar këtu pas provës.
 

@@ -17,7 +17,7 @@ test.describe("Week 9 and local accounts — isolated PostgreSQL", () => {
     if (baseURL !== "http://localhost:3002") throw new Error("Local target only");
     pool = new Pool({connectionString:"postgresql://rideshare_test:local-test-only@127.0.0.1:55432/rideshare_test"});
     await pool.query("TRUNCATE kerkesat RESTART IDENTITY CASCADE");
-    for(const file of ["schema.sql","schema-java05.sql","migrations/001-seat-requests.sql","migrations/002-request-location.sql","migrations/003-accounts-trips-favorites.sql", "migrations/005-request-meeting-point.sql"]) await pool.query(readFileSync(file,"utf8"));
+    for(const file of ["schema.sql","schema-java05.sql","migrations/001-seat-requests.sql","migrations/002-request-location.sql","migrations/003-accounts-trips-favorites.sql", "migrations/005-request-meeting-point.sql", "migrations/006-request-acceptance.sql"]) await pool.query(readFileSync(file,"utf8"));
     const hash = await hashPassword("Only-local-test-123");
     await pool.query("INSERT INTO profilet(github_id,emri,roli) VALUES($1,'Driver Test','shofer'),($2,'Passenger Test','udhetar') ON CONFLICT(github_id) DO NOTHING",[driver,passenger]);
     await pool.query("INSERT INTO local_accounts(profile_id,username,password_hash) VALUES($1,'driver_test',$3),($2,'passenger_test',$3) ON CONFLICT(profile_id) DO UPDATE SET password_hash=EXCLUDED.password_hash",[driver,passenger,hash]);

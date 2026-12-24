@@ -7,11 +7,11 @@ Tani mbështeten edhe llogaritë lokale me përdorues/fjalëkalim. Migrimi 003 d
 ## Rrjedha
 
 - Hyrja ekzistuese GitHub vazhdon te `/panel`, që ridrejton udhëtarin te `/kerkesat` dhe shoferin te `/shofer` sipas rolit nga Neon.
-- Nga detajet, “Dërgo kërkesë reale” hap `/udhetimi/[id]/kerko`. Kërkohen 1–8 vende, deri te numri aktual i vendeve të lira.
+- Nga detajet, “Kërko vend” hap `/udhetimi/[id]/kerko`. Kërkohen 1–8 vende, deri te numri aktual i vendeve të lira.
 - Dërgimi krijon `pending`. Nuk ul vendet. Vetëm shoferi pronar mund të pranojë/refuzojë.
 - Pranimi ul vendet dhe kalon në `accepted` në të njëjtin transaksion. Refuzimi kalon në `rejected`; udhëtari mund të anulojë vetëm `pending`, që kalon në `cancelled`.
 - Një indeks unik pengon dy kërkesa aktive (`pending` ose `accepted`) për të njëjtin udhëtar/udhëtim. Pas refuzimit ose anulimit mund të kërkohet përsëri.
-- “Kërko vend” te rrjedha e Javës 7 mbetet simulim. Vendtakimi i shkruar i Javës 8 mbetet lokal. Te formulari i kërkesës reale mund të merret vendndodhja dhe të përfshihet lidhja Google Maps për shoferin; nuk transferohet automatikisht nga faqja publike.
+- Lidhja e vjetër `/udhetimi/[id]/kerkesa` ridrejton te formulari real. Faqja `/java-08-test` e mban vendtakimin vetëm në memorie. Udhëtari mund ta shkruajë vendtakimin dhe të përfshijë lidhjen Google Maps në formularin e rezervimit.
 
 ## Lidhja Google Maps për shoferin
 
@@ -127,4 +127,4 @@ Pas miratimit dhe migrimit, prefero një mjedis prove me të njëjtën skemë:
 4. Me një kërkesë tjetër fiktive provo refuzimin; me një kërkesë ende në pritje provo anulimin nga A. Asnjëra nuk ul vendet.
 5. Për garën e vendit të fundit duhen dy udhëtarë dhe një shofer (ose fixture-t e automatizuara). Dy kërkesa mund të mbeten në pritje, por vetëm një miratohet.
 
-Nuk ka njoftime push/email, anulim pas pranimit ose kthim automatik vendesh. Paneli pasqyron ndryshimet pas veprimit/rifreskimit, jo me realtime. Vendtakimi lokal nuk është pjesë e kërkesës reale.
+Paneli rilexon statuset dhe vendet afërsisht çdo pesë sekonda. Pranimi krijon një njoftim në aplikacion për udhëtarin. Vendtakimi dhe pozicioni i përfshirë në kërkesë ruhen me të. [Sinkronizimi](../java-10.md) · [Njoftimet](../java-11.md).

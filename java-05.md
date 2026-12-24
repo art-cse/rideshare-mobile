@@ -1,5 +1,7 @@
 # RideShare — Java 5 · Hyrja dhe lejet
 
+Ky raport dokumenton konfigurimin dhe provat e tetorit. Sot hyrja mbështet GitHub dhe llogari lokale. Roli dhe pronësia kontrollohen në server. Provat e hyrjes me llogari lokale gjenden te [Java 9](java-09.md). Më 24.12.2026 një lexim i databazës së prodhimit gjeti një profil të krijuar nga hyrja me GitHub. Tri provat personale me këtë llogari mbeten për t’u dokumentuar.
+
 Statusi (29.10.2026): implementimi është në GitHub dhe Vercel. Neon dhe tabelat janë kontrolluar me SELECT, dhe Java 5 u dorëzua te Issue #753 me 5/5 kontrolle teknike; hyrja reale GitHub dhe provat e shkrimit me leje ende nuk janë përfunduar.
 
 ## Çfarë ndërtova

@@ -2,15 +2,13 @@
 
 ## Rasti im
 
-GitHub: art-cse
+P7-107
 
-Kodi: P7-107
+GitHub: art-cse
 
 Skenari i zgjedhur (numri dhe titulli, nga Rastet 1–5): 3 — Klikim apo rezervim.
 
-ID i udhëtimit në projektin tim: java7-p7&#45;107 (rresht i përkohshëm vetëm për prova).
-
-Të dhënat fiktive të rastit: Mitrovicë → AAB, ora 10:25, 3 vende. Kodi dhe vlerat llogariten nga gjeneratori i kursit për `art-cse`. Vendtakimi i provës: Te stacioni.
+Të dhënat fiktive të rastit: Mitrovicë → AAB, ora 10:25, 3 vende. Vendtakimi i provës: Te stacioni. ID-ja e rreshtit të përkohshëm është te Prova 1.
 
 ## Parashikimi
 
@@ -63,15 +61,7 @@ Pritshmëria: “Nuk ka vende të lira”, butoni i çaktivizuar, identifikimi d
 
 Vëzhgimi: të gjitha pritshmëritë u plotësuan; SELECT konfirmoi 0 vende pas hapjes direkte.
 
-Komanda nga `aplikacioni/`, me serverin lokal të nisur dhe DATABASE_URL për të njëjtën databazë:
-
-```powershell
-$env:WEEK7_DATABASE_TEST='1'
-npx.cmd playwright test tests/week07.spec.ts --workers=1
-Remove-Item Env:WEEK7_DATABASE_TEST
-```
-
-Provat shkruajnë vetëm rreshtin e përkohshëm. Mos i ekzekuto paralelisht; INSERT refuzon një ID ekzistuese. Nëse procesi ndërpritet me forcë, kontrollo dhe pastro rreshtin e provës para përsëritjes.
+Provat më sipër i përkasin versionit të Javës 7. Sot `tests/week07.spec.ts` verifikon që lidhja e vjetër hap rrjedhën reale dhe i kërkon hyrje vizitorit.
 
 Kontrolle shtesë: lint, build me TypeScript dhe 9 teste të lejeve kaluan; navigimi dhe paneli publik kaluan në të dy gjerësitë. Testi i mëparshëm PWA pati një dështim offline në 375px dhe kaloi në 390px; kjo nuk llogaritet si provë e Javës 7.
 
@@ -81,10 +71,12 @@ Verifikimi në Vercel: deployment `dpl_7gmbYELXWSiUPXFuFNB7AKNX2JYa`, commit `4e
 
 Rikontrolli i PWA-së: katër ekzekutime shtesë (dy për secilën gjerësi) kaluan. Dështimi i parë mbetet i regjistruar si rezultat i ndërprerë; shkaku nuk është izoluar dhe ky korrigjim nuk pretendon ta zgjidhë.
 
-U ndryshua vetëm numri i vendeve nga 3 në 0 te i njëjti rresht prove. Rezultati përputhet me parashikimin personal “Nuk ka vende te lira”. Shpjegimi 60–90 sekonda para një kolegu nuk është kryer këtu dhe mbetet për studentin. Nuk është krijuar Issue dorëzimi ose koment te repository i profesorit.
+U ndryshua vetëm numri i vendeve nga 3 në 0 te i njëjti rresht prove. Rezultati përputhet me parashikimin personal “Nuk ka vende te lira”. Shpjegimi 60–90 sekonda para një kolegu mbetet për studentin.
+
+Kontrolli i profesorit raportoi 4/5 për commit-in `ecfc857` te [Issue #803](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/803). Kontrolluesi kërkon një kod të vetëm brenda seksionit të rastit dhe një rresht me llogarinë GitHub. ID-ja e udhëtimit gjendet te hapat e provës.
 
 Udhëzimi: https://arbenl.github.io/lendet/2026-2027/mobile/java-07/ushtrimet.html
 
 ## Ndihma nga AI
 
-AI më ndihmoi me debugging gjatë zhvillimit.
+AI më ndihmoi me debugging gjatë zhvillimit dhe me verifikimin e formatimit të raportit sipas kontrolluesit.
